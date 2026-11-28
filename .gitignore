@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Legacy (use apps/web instead)
+op-fluence/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build output
+dist/
+build/
+
+# Credentials and sensitive files
+credentials.json
+token.json
+*.csv
+*.xlsx
+
+# Docker
+.dockerignore
+
+# Temporary files
+*.tmp
+*.bak
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Misc
+*.pid
+*.seed
+*.pid.lock
+
+.superpowers/
+
+# Runtime price dumps (exdiff)
+**/mexc_prices.json
+**/*_prices.txt
+**/price_comparisons.json
+**/bp_all_prices.json
+
+# Local credentials
+credentials.json
+token.json

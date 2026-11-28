@@ -1,0 +1,335 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@plugin "daisyui" {
+  themes: ophub;
+}
+
+@plugin "daisyui/theme" {
+  name: "ophub";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-primary: #00D18E;
+  --color-primary-content: #111111;
+  --color-base-100: #1B1B1B;
+  --color-base-200: #111111;
+  --color-base-300: #111111;
+  --color-base-content: #F7FBFA;
+  --radius-box: 1rem;
+  --radius-field: 0.75rem;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-panel: var(--panel);
+  --color-panel-elevated: var(--panel-elevated);
+  --color-sidebar: var(--sidebar);
+
+  --shadow-glow: 0 0 24px -4px color-mix(in oklab, var(--primary) 45%, transparent);
+  --shadow-card: 0 8px 32px -12px rgb(0 0 0 / 0.35);
+}
+
+/* Light */
+:root {
+  --radius: 0.875rem;
+
+  --background: #F7FBFA;
+  --foreground: #161616;
+
+  --panel: #EBF6F2;
+  --panel-elevated: #EBF6F2;
+  --card: #EBF6F2;
+  --card-foreground: #161616;
+  --popover: #FFFFFF;
+  --popover-foreground: #161616;
+
+  --primary: #006948;
+  --primary-foreground: #F7FBFA;
+  --primary-glow: #00CB84;
+
+  --secondary: #F0F3F2;
+  --secondary-foreground: #161616;
+  --muted: #E8ECEB;
+  --muted-foreground: #6E7070;
+  --accent: #E8F5EF;
+  --accent-foreground: #004D34;
+
+  --destructive: #E6353E;
+  --destructive-foreground: #F7FBFA;
+  --destructive-muted: #660011;
+  --success: #006948;
+  --warning: #CBCECD;
+
+  --border: #CBCECD;
+  --input: #CBCECD;
+  --ring: #00CB84;
+
+  --sidebar: #FFFFFF;
+
+  --shadow-glow: 0 0 24px -4px color-mix(in oklab, #00CB84 35%, transparent);
+  --shadow-card: 0 8px 28px -14px rgb(22 22 22 / 0.12);
+}
+
+/* Dark — near-black canvas, glass panels that blend with floating lines */
+.dark {
+  --sidebar: #050505;
+  --background: #050505;
+
+  --foreground: #F3F4F6;
+
+  --panel: #09110D;
+  --panel-elevated: #09110D;
+  --card: #09110D;
+  --card-foreground: #F3F4F6;
+  --popover: #0c0c0c;
+  --popover-foreground: #F3F4F6;
+
+  --primary: #00D18E;
+  --primary-foreground: #050505;
+  --primary-glow: #00B87A;
+
+  --secondary: #0c0c0c;
+  --secondary-foreground: #F3F4F6;
+  --muted: #0c0c0c;
+  --muted-foreground: #9CA3AF;
+  --accent: #0c0c0c;
+  --accent-foreground: #F3F4F6;
+
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --destructive-muted: #7F1D1D;
+  --success: #00D18E;
+  --warning: #9CA3AF;
+
+  --border: color-mix(in srgb, #ffffff 7%, transparent);
+  --input: color-mix(in srgb, #0a0a0a 70%, transparent);
+  --ring: #00D18E;
+
+  --shadow-glow: 0 0 20px -4px color-mix(in oklab, #00D18E 35%, transparent);
+  --shadow-card: none;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html {
+    @apply font-sans antialiased;
+    direction: ltr;
+  }
+
+  html, body {
+    background-color: transparent;
+    color: var(--color-foreground);
+  }
+
+  body {
+    min-height: 100vh;
+    background-image: none;
+  }
+
+  :root:not(.dark) .glass-panel {
+    background: #EBF6F2;
+    border-color: color-mix(in srgb, #161616 10%, transparent);
+    box-shadow: 0 8px 24px -14px rgb(22 22 22 / 0.12);
+  }
+
+  /* Light mode data cards */
+  :root:not(.dark) [data-slot="card"],
+  :root:not(.dark) .bg-card {
+    background: #EBF6F2 !important;
+    border-color: color-mix(in srgb, #161616 10%, transparent);
+  }
+
+  /* Dark mode data cards */
+  .dark [data-slot="card"],
+  .dark .bg-card {
+    background: #09110D !important;
+    border-color: color-mix(in srgb, #ffffff 6%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 4%, transparent);
+  }
+
+  ::selection { background: color-mix(in oklab, var(--primary) 40%, transparent); }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted-foreground);
+    font-family: var(--font-sans);
+  }
+
+  input:not([dir="ltr"])::placeholder,
+  textarea:not([dir="ltr"])::placeholder {
+    text-align: left;
+  }
+
+  input[dir="ltr"]::placeholder,
+  textarea[dir="ltr"]::placeholder {
+    text-align: left;
+    font-family: var(--font-mono);
+  }
+}
+
+@utility glass-panel {
+  background: var(--panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.dark .glass-panel {
+  background: #09110D;
+  border-color: color-mix(in srgb, #ffffff 6%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 4%, transparent);
+}
+
+@utility btn-glass {
+  border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--foreground) 8%, transparent),
+    color-mix(in srgb, var(--foreground) 3%, transparent)
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 12%, transparent),
+    0 2px 12px -4px rgb(0 0 0 / 0.35);
+  transition: all 0.2s ease;
+  &:hover {
+    border-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+    background: linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--foreground) 12%, transparent),
+      color-mix(in srgb, var(--foreground) 5%, transparent)
+    );
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--foreground) 18%, transparent),
+      0 4px 16px -4px rgb(0 0 0 / 0.4);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+@utility btn-primary {
+  border: 1px solid color-mix(in srgb, var(--primary) 50%, white 12%);
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--primary) 88%, white 14%),
+    color-mix(in oklab, var(--primary-glow) 72%, transparent)
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 30%, transparent),
+    0 4px 20px -6px color-mix(in oklab, var(--primary) 45%, transparent);
+  transition: all 0.2s ease;
+  &:hover {
+    border-color: color-mix(in srgb, var(--primary) 65%, white 18%);
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--primary) 95%, white 18%),
+      color-mix(in oklab, var(--primary-glow) 82%, transparent)
+    );
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 38%, transparent),
+      var(--shadow-glow);
+    transform: translateY(-1px);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@utility btn-glass-ghost {
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.2s ease;
+  &:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--foreground) 10%, transparent);
+    background: linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--foreground) 8%, transparent),
+      color-mix(in srgb, var(--foreground) 3%, transparent)
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--foreground) 12%, transparent);
+  }
+}
+
+@utility btn-glass-destructive {
+  border: 1px solid color-mix(in srgb, var(--destructive) 45%, transparent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--destructive) 42%, transparent),
+    color-mix(in srgb, var(--destructive) 18%, transparent)
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--destructive-foreground);
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 12%, transparent),
+    0 4px 16px -6px color-mix(in srgb, var(--destructive) 35%, transparent);
+  transition: all 0.2s ease;
+  &:hover {
+    border-color: color-mix(in srgb, var(--destructive) 60%, transparent);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--destructive) 55%, transparent),
+      color-mix(in srgb, var(--destructive) 28%, transparent)
+    );
+    transform: translateY(-1px);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+@utility mono {
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+}

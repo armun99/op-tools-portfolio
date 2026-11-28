@@ -1,0 +1,31 @@
+{
+  "name": "@op-tools/transacteller",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "@mysten/sui": "^2.17.0",
+    "@op-tools/etherscan-queue": "*",
+    "@op-tools/shared-crypto": "*",
+    "@op-tools/snapshot-quiet-window": "*",
+    "axios": "^1.9.0",
+    "bech32": "^2.0.0",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.5.0",
+    "express": "^4.19.2",
+    "jsdom": "^22.1.0",
+    "mysql2": "^3.11.3",
+    "node-cron": "^3.0.3"
+  },
+  "scripts": {
+    "start": "cross-env NODE_OPTIONS=--dns-result-order=ipv4first node index.js",
+    "start:webhook": "cross-env NODE_OPTIONS=--dns-result-order=ipv4first node webhook-only.js",
+    "test:btc-webhook": "node scripts/send-test-btc-webhook.js",
+    "test:telegram": "node scripts/test-telegram.js",
+    "test:sol-monitor": "node scripts/test-sol-monitor.js",
+    "encrypt:show": "node scripts/encrypt-show.js",
+    "seed:special-monitors": "node scripts/seed-special-monitors.js",
+    "seed:trx-spend-fee-wallets": "node scripts/seed-trx-spend-fee-wallets.js"
+  }
+}

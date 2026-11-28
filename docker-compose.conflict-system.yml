@@ -1,0 +1,25 @@
+# Conflict System API — use when web app runs separately.
+#
+#   cp .env.example .env
+#   npm run docker:up:conflict-system
+#
+services:
+  conflict-system:
+    build:
+      context: .
+      dockerfile: services/conflict-system/Dockerfile
+    container_name: op-tools-conflict-system
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      CONFLICT_SYSTEM_PORT: ${CONFLICT_SYSTEM_PORT:-3101}
+      CONFLICT_SYSTEM_API_KEY: ${CONFLICT_SYSTEM_API_KEY:?Set CONFLICT_SYSTEM_API_KEY in .env}
+      ETH_SCAN_API_KEY: ${ETH_SCAN_API_KEY:?Set ETH_SCAN_API_KEY in .env}
+    ports:
+      - "${CONFLICT_SYSTEM_PORT:-3101}:3101"
+    volumes:
+      - conflict_system_data:/app/services/conflict-system/.data
+
+volumes:
+  conflict_system_data:

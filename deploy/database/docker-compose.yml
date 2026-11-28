@@ -1,0 +1,65 @@
+# Standalone MySQL + phpMyAdmin for OP Tools (run on your database server).
+#
+#   cd deploy/database
+#   cp .env.example .env    # set passwords
+#   docker compose up -d
+#
+# Schema is applied automatically on first start (empty data volume).
+# To re-init: docker compose down -v  (destroys all data!)
+#
+services:
+  mysql:
+    image: mysql:8
+    container_name: op-tools-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in deploy/database/.env}
+      MYSQL_DATABASE: ${DB_NAME:-trondatabase}
+      MYSQL_USER: ${DB_USER:-optools}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in deploy/database/.env}
+    ports:
+      - "${MYSQL_BIND:-0.0.0.0}:${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # Legacy chain tables + balanceguard tables (full structure dump)
+      - ../../services/transacteller/trondatabase.sql:/docker-entrypoint-initdb.d/01-trondatabase.sql:ro
+      - ./init/02-transacteller-product.sql:/docker-entrypoint-initdb.d/02-transacteller-product.sql:ro
+      - ./init/03-dashboard-auth.sql:/docker-entrypoint-initdb.d/03-dashboard-auth.sql:ro
+      - ./init/04-exdiff.sql:/docker-entrypoint-initdb.d/04-exdiff.sql:ro
+      - ./init/05-grants.sh:/docker-entrypoint-initdb.d/05-grants.sh:ro
+      - ./init/06-balanceguard-monitors.sql:/docker-entrypoint-initdb.d/06-balanceguard-monitors.sql:ro
+      - ./init/07-transacteller-input-txs.sql:/docker-entrypoint-initdb.d/07-transacteller-input-txs.sql:ro
+      - ./init/08-small-tx-created-at.sql:/docker-entrypoint-initdb.d/08-small-tx-created-at.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      retries: 8
+      start_period: 40s
+      timeout: 5s
+    networks:
+      - op-tools-db
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: op-tools-phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: ${DB_ROOT_PASSWORD}
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "${PHPMYADMIN_BIND:-127.0.0.1}:${PHPMYADMIN_PORT:-8080}:80"
+    networks:
+      - op-tools-db
+
+networks:
+  op-tools-db:
+    driver: bridge
+
+volumes:
+  mysql_data:

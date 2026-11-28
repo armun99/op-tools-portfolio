@@ -1,0 +1,22 @@
+# Chain-fee from monorepo root — same image as standalone service folder.
+# Prefer deploying from services/chain-fee/ on the remote host (see README there).
+#
+#   npm run docker:up:chain-fee
+#
+services:
+  chain-fee:
+    build:
+      context: ./services/chain-fee
+      dockerfile: Dockerfile
+    image: op-tools-chain-fee:standalone
+    container_name: op-tools-chain-fee
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${CHAIN_FEE_PORT:-3105}:3105"
+    environment:
+      TZ: ${TZ:-Asia/Tehran}
+      CHAIN_FEE_PORT: "3105"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

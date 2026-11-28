@@ -1,0 +1,24 @@
+# ExDiff Watcher worker only — use when MySQL already runs elsewhere.
+#
+#   cp .env.example .env
+#   npm run docker:up:exdiff
+#
+services:
+  exdiff:
+    build:
+      context: .
+      dockerfile: services/exdiff/Dockerfile
+    container_name: op-tools-exdiff
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      EXDIFF_DB_HOST: ${EXDIFF_DB_HOST:?Set EXDIFF_DB_HOST in .env}
+      EXDIFF_DB_PORT: ${EXDIFF_DB_PORT:-3306}
+      EXDIFF_DB_USER: ${EXDIFF_DB_USER:-root}
+      EXDIFF_DB_PASSWORD: ${EXDIFF_DB_PASSWORD:?Set EXDIFF_DB_PASSWORD in .env}
+      EXDIFF_DB_NAME: ${EXDIFF_DB_NAME:?Set EXDIFF_DB_NAME in .env}
+      EXDIFF_TELEGRAM_BOT_TOKEN: ${EXDIFF_TELEGRAM_BOT_TOKEN:?Set EXDIFF_TELEGRAM_BOT_TOKEN in .env}
+      EXDIFF_TELEGRAM_CHAT_ID: ${EXDIFF_TELEGRAM_CHAT_ID:?Set EXDIFF_TELEGRAM_CHAT_ID in .env}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

@@ -1,0 +1,15 @@
+# Copy to docker-compose.<your-service>.yml at repo root when ready.
+services:
+  my-service:
+    build:
+      context: .
+      dockerfile: services/my-service/Dockerfile
+    container_name: op-tools-my-service
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST: ${DB_HOST:?Set DB_HOST in .env}
+      DB_PORT: ${DB_PORT:-3306}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

@@ -1,0 +1,16 @@
+{
+  "name": "@op-tools/etherscan-queue",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test index.test.js"
+  },
+  "exports": {
+    ".": "./index.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.14.1"
+  }
+}

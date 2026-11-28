@@ -1,0 +1,40 @@
+# Exchange Deposit Check API
+#
+# Prefer production compose (same Docker network as web):
+#   docker compose -f docker-compose.production.yml --profile extra-tools up -d --build exchange-deposit-check
+#
+# Standalone (joins existing op-tools network used by production web):
+#   docker compose -f docker-compose.exchange-deposit-check.yml up -d --build
+#
+services:
+  exchange-deposit-check:
+    build:
+      context: .
+      dockerfile: services/exchange-deposit-check/Dockerfile
+    container_name: op-tools-exchange-deposit-check
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      EXCHANGE_DEPOSIT_CHECK_PORT: ${EXCHANGE_DEPOSIT_CHECK_PORT:-3102}
+      EXCHANGE_DEPOSIT_CHECK_API_KEY: ${EXCHANGE_DEPOSIT_CHECK_API_KEY:?Set EXCHANGE_DEPOSIT_CHECK_API_KEY in .env}
+      EXCHANGE_DEPOSIT_MEXC_API_KEY: ${EXCHANGE_DEPOSIT_MEXC_API_KEY:-}
+      EXCHANGE_DEPOSIT_MEXC_SECRET_KEY: ${EXCHANGE_DEPOSIT_MEXC_SECRET_KEY:-}
+      EXCHANGE_DEPOSIT_KUCOIN_API_KEY: ${EXCHANGE_DEPOSIT_KUCOIN_API_KEY:-}
+      EXCHANGE_DEPOSIT_KUCOIN_API_SECRET: ${EXCHANGE_DEPOSIT_KUCOIN_API_SECRET:-}
+      EXCHANGE_DEPOSIT_KUCOIN_PASSPHRASE: ${EXCHANGE_DEPOSIT_KUCOIN_PASSPHRASE:-}
+      EXCHANGE_DEPOSIT_GATE_API_KEY: ${EXCHANGE_DEPOSIT_GATE_API_KEY:-}
+      EXCHANGE_DEPOSIT_GATE_API_SECRET: ${EXCHANGE_DEPOSIT_GATE_API_SECRET:-}
+      EXCHANGE_DEPOSIT_BYBIT_API_KEY: ${EXCHANGE_DEPOSIT_BYBIT_API_KEY:-}
+      EXCHANGE_DEPOSIT_BYBIT_API_SECRET: ${EXCHANGE_DEPOSIT_BYBIT_API_SECRET:-}
+      EXCHANGE_DEPOSIT_COINEX_ACCESS_ID: ${EXCHANGE_DEPOSIT_COINEX_ACCESS_ID:-}
+      EXCHANGE_DEPOSIT_COINEX_SECRET_KEY: ${EXCHANGE_DEPOSIT_COINEX_SECRET_KEY:-}
+    ports:
+      - "127.0.0.1:${EXCHANGE_DEPOSIT_CHECK_PORT:-3102}:3102"
+    networks:
+      - op-tools
+
+networks:
+  op-tools:
+    name: optools_op-tools
+    external: true

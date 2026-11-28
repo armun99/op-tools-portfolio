@@ -1,0 +1,101 @@
+# Full stack — optional bundled MySQL (profile: with-db).
+#
+# External database (your case):
+#   docker compose -f docker-compose.transacteller.yml up -d --build
+#
+# Everything including local MySQL:
+#   docker compose --profile with-db up -d --build
+#
+services:
+  mysql:
+    profiles: [with-db]
+    image: mysql:8
+    container_name: op-tools-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_DATABASE: ${DB_NAME:?Set DB_NAME in .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      retries: 5
+      start_period: 30s
+      timeout: 5s
+    networks:
+      - op-tools
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: op-tools-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    env_file:
+      - .env
+    environment:
+      DB_HOST: ${DB_HOST:-mysql}
+      DB_PORT: ${DB_PORT:-3306}
+      HOST: 0.0.0.0
+      PORT: 3000
+    depends_on:
+      mysql:
+        condition: service_healthy
+        required: false
+    networks:
+      - op-tools
+
+  transacteller:
+    build:
+      context: .
+      dockerfile: services/transacteller/Dockerfile
+    container_name: op-tools-transacteller
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST: ${DB_HOST:-mysql}
+      DB_PORT: ${DB_PORT:-3306}
+      ADDRESS_MONITORING_TABLE: ${ADDRESS_MONITORING_TABLE:-transacteller_addresses}
+      ADDRESS_BOOK_TABLE: ${ADDRESS_BOOK_TABLE:-transacteller_addressbook}
+      HUGE_TRANSFERS_TABLE: ${HUGE_TRANSFERS_TABLE:-transacteller_huge_transfers}
+      TRANSFER_LIMITS_TABLE: ${TRANSFER_LIMITS_TABLE:-transacteller_limits}
+      SPECIAL_MONITORS_TABLE: ${SPECIAL_MONITORS_TABLE:-transacteller_special_monitors}
+    depends_on:
+      mysql:
+        condition: service_healthy
+        required: false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - op-tools
+
+  balanceguard:
+    build:
+      context: .
+      dockerfile: services/balanceguard/Dockerfile
+    container_name: op-tools-balanceguard
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST: ${DB_HOST:-mysql}
+      DB_PORT: ${DB_PORT:-3306}
+    depends_on:
+      mysql:
+        condition: service_healthy
+        required: false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - op-tools
+
+networks:
+  op-tools:
+    driver: bridge
+
+volumes:
+  mysql_data:

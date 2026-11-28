@@ -1,0 +1,71 @@
+# Transacteller worker — BTC via CryptoAPIs (initbtc).
+# QuickNode BTC webhook container is parked under profile `btc-webhook`.
+#
+# Setup:
+#   1. cp .env.example .env
+#   2. Set DB_HOST to your database IP/hostname
+#      - DB on same server (not in Docker): DB_HOST=host.docker.internal
+#   3. docker compose -f docker-compose.transacteller.yml up -d --build
+#
+# Default:
+#   op-tools-transacteller  — chain monitors including BTC CryptoAPIs
+#
+# Optional (parked webhook):
+#   docker compose -f docker-compose.transacteller.yml --profile btc-webhook up -d --build
+#
+services:
+  transacteller:
+    build:
+      context: .
+      dockerfile: services/transacteller/Dockerfile
+    container_name: op-tools-transacteller
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST: ${DB_HOST:?Set DB_HOST in .env (e.g. host.docker.internal or your DB IP)}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_NAME: ${DB_NAME:?Set DB_NAME in .env}
+      ADDRESS_MONITORING_TABLE: ${ADDRESS_MONITORING_TABLE:-transacteller_addresses}
+      ADDRESS_BOOK_TABLE: ${ADDRESS_BOOK_TABLE:-transacteller_addressbook}
+      HUGE_TRANSFERS_TABLE: ${HUGE_TRANSFERS_TABLE:-transacteller_huge_transfers}
+      TRANSFER_LIMITS_TABLE: ${TRANSFER_LIMITS_TABLE:-transacteller_limits}
+      SPECIAL_MONITORS_TABLE: ${SPECIAL_MONITORS_TABLE:-transacteller_special_monitors}
+      TRON_TRX_TRANSFERS_TABLE: ${TRON_TRX_TRANSFERS_TABLE:-transacteller_tron_trx_transfers}
+      TRON_TOKEN_TRANSFERS_TABLE: ${TRON_TOKEN_TRANSFERS_TABLE:-transacteller_tron_token_transfers}
+      TRANSACTELLER_MONITOR_HEALTH_TABLE: ${TRANSACTELLER_MONITOR_HEALTH_TABLE:-transacteller_monitor_health}
+      TELEGRAM_BOT_POLL: ${TELEGRAM_BOT_POLL:-true}
+      START_WEBHOOK_SERVER: "false"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Parked — not started unless --profile btc-webhook
+  transacteller-btc-webhook:
+    profiles: [btc-webhook]
+    build:
+      context: .
+      dockerfile: services/transacteller/Dockerfile
+    container_name: op-tools-btc-webhook
+    restart: unless-stopped
+    command: ["node", "webhook-only.js"]
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:3001:3001"
+    environment:
+      DB_HOST: ${DB_HOST:?Set DB_HOST in .env (e.g. host.docker.internal or your DB IP)}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_NAME: ${DB_NAME:?Set DB_NAME in .env}
+      WEBHOOK_PORT: ${WEBHOOK_PORT:-3001}
+      QN_WEBHOOK_SECRET: ${QN_WEBHOOK_SECRET:-}
+      TRANSACTELLER_TELEGRAM_BOT_TOKEN: ${TRANSACTELLER_TELEGRAM_BOT_TOKEN:-}
+      TRANSACTELLER_TELEGRAM_GROUP_ID: ${TRANSACTELLER_TELEGRAM_GROUP_ID:-}
+      HUGE_TRANSFERS_TABLE: ${HUGE_TRANSFERS_TABLE:-transacteller_huge_transfers}
+      TRANSFER_LIMITS_TABLE: ${TRANSFER_LIMITS_TABLE:-transacteller_limits}
+      START_WEBHOOK_SERVER: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

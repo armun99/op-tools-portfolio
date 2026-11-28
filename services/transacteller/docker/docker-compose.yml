@@ -1,0 +1,54 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: myapp
+    env_file:
+      - .env
+    environment:
+      TRANSFER_LIMITS_TABLE: transacteller_limits
+      HUGE_TRANSFERS_TABLE: transacteller_huge_transfers
+      ADDRESS_MONITORING_TABLE: transacteller_addresses
+      ADDRESS_BOOK_TABLE: transacteller_addressbook
+    depends_on:
+      mysql_db:
+        condition: service_healthy
+
+  mysql_db:
+    image: mysql:latest
+    ports:
+      - '3306:3306'
+    environment:
+      MYSQL_ROOT_PASSWORD: your_root_password
+      MYSQL_DATABASE: your_database_name
+      MYSQL_USER: arman
+      MYSQL_PASSWORD: password123
+    container_name: mysql_container
+    restart: always
+    volumes:
+      - mysql_data:/var/lib/mysql  # Mount the volume to MySQL's data directory
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      retries: 5
+      start_period: 30s
+      timeout: 5s
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    ports:
+      - '8080:80'
+    environment:
+      PMA_HOST: mysql_db
+      PMA_PORT: 3306
+    depends_on:
+      mysql_db:
+        condition: service_healthy
+    container_name: phpmyadmin_container
+    restart: always
+
+volumes:
+  mysql_data:
+    driver: local  # Specifies using a local volume driver
+

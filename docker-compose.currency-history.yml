@@ -1,0 +1,26 @@
+# Currency History (Currency Chronicle) API
+#
+#   cp .env.example .env
+#   npm run docker:up:currency-history
+#
+services:
+  currency-history:
+    build:
+      context: .
+      dockerfile: services/currency-history/Dockerfile
+    container_name: op-tools-currency-history
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      CURRENCY_HISTORY_PORT: ${CURRENCY_HISTORY_PORT:-3104}
+      CURRENCY_HISTORY_API_KEY: ${CURRENCY_HISTORY_API_KEY:?Set CURRENCY_HISTORY_API_KEY in .env}
+      DB_HOST: ${DB_HOST:?Set DB_HOST in .env}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:?Set DB_USER in .env}
+      DB_PASSWORD: ${DB_PASSWORD:-}
+      DB_NAME: ${DB_NAME:?Set DB_NAME in .env}
+    ports:
+      - "${CURRENCY_HISTORY_PORT:-3104}:3104"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

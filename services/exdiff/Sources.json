@@ -1,0 +1,5 @@
+[
+  { "id": "1", "title": "Bitcoin", "code": "BTC", "price_source": "mexc", "exchange_code": "" },
+  { "id": "2", "title": "Ethereum", "code": "ETH", "price_source": "kucoin", "exchange_code": "" },
+  { "id": "3", "title": "Solana", "code": "SOL", "price_source": "bybit", "exchange_code": "" }
+]

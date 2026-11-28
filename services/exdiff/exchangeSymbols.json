@@ -1,0 +1,25 @@
+{
+  "mexc": {
+    "QI": "BENQI",
+    "ALT": "ALTLAYER",
+    "BOB": "BOBMEME",
+    "BTTC": "BTT",
+    "FORM": "FORM(BNX)",
+    "GTC": "GTC(git coin)",
+    "X": "XEMPIRE"
+  },
+  "kucoin": {
+    "BOB": "BOBMEME",
+    "BTTC": "BTT",
+    "ACE": "KACE",
+    "GTC": "GTC(git coin)"
+  },
+  "gateio": {
+    "QI": "BENQI",
+    "BTTC": "BTT",
+    "FORM": "FORM(BNX)",
+    "GTC": "GTC(git coin)"
+  },
+  "lbank": {},
+  "bingx": {}
+}

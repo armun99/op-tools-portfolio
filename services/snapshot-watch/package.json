@@ -1,0 +1,24 @@
+{
+  "name": "@op-tools/snapshot-watch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "Hourly USDT balance snapshots + prev/current diff for monitored addresses",
+  "scripts": {
+    "start": "node index.js",
+    "once": "node scripts/run-once.js",
+    "contracts:sync": "node scripts/generate-known-contracts.mjs"
+  },
+  "dependencies": {
+    "@op-tools/etherscan-queue": "*",
+    "@op-tools/shared-crypto": "*",
+    "@op-tools/snapshot-quiet-window": "*",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "mysql2": "^3.14.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

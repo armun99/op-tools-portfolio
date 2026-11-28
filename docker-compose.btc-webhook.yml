@@ -1,0 +1,35 @@
+# PARKED — BTC QuickNode webhook only (no chain monitors).
+# BTC monitoring now runs via CryptoAPIs (initbtc) inside the main transacteller container.
+# Keep this file to revive the webhook later if needed.
+#
+# To start intentionally:
+#   docker compose -f docker-compose.btc-webhook.yml --profile btc-webhook up -d --build
+#
+# If you re-enable this, disable initbtc() in services/transacteller/index.js
+# so BTC is not processed twice.
+#
+services:
+  transacteller-btc-webhook:
+    profiles: [btc-webhook]
+    build:
+      context: .
+      dockerfile: services/transacteller/Dockerfile
+    container_name: op-tools-btc-webhook
+    restart: unless-stopped
+    command: ["node", "webhook-only.js"]
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:3001:3001"
+    environment:
+      DB_HOST: ${DB_HOST:?Set DB_HOST in .env}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_NAME: ${DB_NAME:?Set DB_NAME in .env}
+      WEBHOOK_PORT: ${WEBHOOK_PORT:-3001}
+      QN_WEBHOOK_SECRET: ${QN_WEBHOOK_SECRET:?Set QN_WEBHOOK_SECRET in .env}
+      HUGE_TRANSFERS_TABLE: ${HUGE_TRANSFERS_TABLE:-transacteller_huge_transfers}
+      TRANSFER_LIMITS_TABLE: ${TRANSFER_LIMITS_TABLE:-transacteller_limits}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

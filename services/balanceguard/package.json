@@ -1,0 +1,20 @@
+{
+  "name": "@op-tools/balanceguard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BalanceGuard — multi-chain wallet balance monitoring with Telegram alerts",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@op-tools/etherscan-queue": "*",
+    "@op-tools/shared-crypto": "*",
+    "@op-tools/snapshot-quiet-window": "*",
+    "axios": "^1.9.0",
+    "axios-rate-limit": "^1.4.0",
+    "dotenv": "^16.5.0",
+    "mysql2": "^3.11.3"
+  }
+}

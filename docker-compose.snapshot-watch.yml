@@ -1,0 +1,23 @@
+# snapshot-watch — hourly USDT balance snapshots + dashboard diff
+#
+#   npm run docker:up:snapshot-watch
+#
+services:
+  snapshot-watch:
+    build:
+      context: .
+      dockerfile: services/snapshot-watch/Dockerfile
+    container_name: op-tools-snapshot-watch
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: ${TZ:-Asia/Tehran}
+      SNAPSHOT_WATCH_PORT: ${SNAPSHOT_WATCH_PORT:-3106}
+      SNAPSHOT_WATCH_TZ: ${SNAPSHOT_WATCH_TZ:-Asia/Tehran}
+      SNAPSHOT_WATCH_SCHEDULE_MINUTE: ${SNAPSHOT_WATCH_SCHEDULE_MINUTE:-58}
+      SNAPSHOT_WATCH_API_KEY: ${SNAPSHOT_WATCH_API_KEY:?Set SNAPSHOT_WATCH_API_KEY in .env}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${SNAPSHOT_WATCH_PORT:-3106}:3106"
